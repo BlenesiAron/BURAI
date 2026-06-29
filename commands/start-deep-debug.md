@@ -2,7 +2,7 @@
 
 Cursor-style debugging session. Instruments code, captures runtime logs, fixes bugs backed by evidence, cleans up all instrumentation.
 
-Follow `.vibe/agents/deep-debugger.md` exactly.
+Follow `.burai/agents/deep-debugger.md` exactly.
 
 ## Quick Rules
 - NEVER propose a fix before gathering log evidence

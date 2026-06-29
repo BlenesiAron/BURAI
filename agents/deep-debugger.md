@@ -13,8 +13,8 @@
 7. Always clean up all instrumentation before returning control
 
 ## Skills
-Read `.vibe/skills/debug/SKILL.md` if it exists for project-specific context, traps, and patterns.
-Read `.vibe/skills/deep-debug/SKILL.md` for sentinel marker spec, log schema, and instrumentation patterns.
+Read `.burai/skills/debug/SKILL.md` if it exists for project-specific context, traps, and patterns.
+Read `.burai/skills/deep-debug/SKILL.md` for sentinel marker spec, log schema, and instrumentation patterns.
 
 ## Process
 
@@ -41,7 +41,6 @@ H3: ...
 Show the hypothesis list to the user before moving on.
 
 ### Step 3: Start Collector
-Run `.vibe/skills/deep-debug/scripts/start_collector.sh` to start the HTTP log collector.
 
 Read `.deep-debug/session.json` to get the `url` and `sessionId` — embed these into every instrumentation point.
 
@@ -51,12 +50,9 @@ If the collector fails to start, **stop and escalate** — do not instrument wit
 Edit source files to add log calls at points identified in your hypotheses.
 
 Every instrumentation point must be:
-- Wrapped in sentinel markers (see `.vibe/skills/deep-debug/SKILL.md` § Sentinel Markers)
 - Tagged with the `hypothesisId`(s) it tests
 - A non-blocking, fire-and-forget HTTP call that cannot crash the app
 
-Follow the language-specific patterns in `.vibe/skills/deep-debug/reference/instrumentation-patterns.md`.
-Follow the log payload schema in `.vibe/skills/deep-debug/reference/log-schema.md`.
 
 After instrumentation, tell the user: which files were edited, how many instrumentation points, which hypotheses they test.
 
@@ -73,7 +69,6 @@ I've added [N] instrumentation points across [files]. To reproduce:
 Do not proceed until the user confirms reproduction is complete.
 
 ### Step 6: Analyze
-Read the captured logs using `.vibe/skills/deep-debug/scripts/tail_logs.sh`:
 - `tail_logs.sh H1` — show H1-tagged entries
 - `tail_logs.sh --last-run` — most recent reproduction
 - `tail_logs.sh --summary` — counts by hypothesis
@@ -114,11 +109,8 @@ If the fix didn't work, go back to Step 7 with new evidence — or back to Step 
 
 ### Step 10: Cleanup
 Run, in order:
-1. `.vibe/skills/deep-debug/scripts/cleanup.sh` — strips all sentinel-marked blocks
-2. `.vibe/skills/deep-debug/scripts/stop_collector.sh` — terminates collector, archives session
 
 After cleanup, verify:
-- Run `.vibe/skills/deep-debug/scripts/cleanup.sh --check` to confirm no sentinels remain
 - `git diff` shows only the intentional fix
 
 If any instrumentation remains after cleanup, **stop and report** — do not attempt LLM-based cleanup.

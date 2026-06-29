@@ -11,7 +11,7 @@ CONTEXT: [what you were doing when this happened]
 CONSTRAINT: Trace the root cause FIRST. Do NOT change any code until I confirm your analysis.
 DONE WHEN: Root cause identified with evidence, fix proposed but not applied.
 
-Use @.vibe/agents/debugger.md
+Use @.burai/agents/debugger.md
 ```
 
 ## After AI Provides Root Cause Analysis
@@ -34,7 +34,7 @@ CONTEXT: This involves communication between [service A] and [service B] via [Re
 CONSTRAINT: Use parallel agents to trace both sides simultaneously. Show me the data at the service boundary. Do NOT change code yet.
 DONE WHEN: Root cause identified with evidence showing which service owns the bug.
 
-Use @.vibe/agents/debugger.md
+Use @.burai/agents/debugger.md
 ```
 
 ## Common Traps to Avoid

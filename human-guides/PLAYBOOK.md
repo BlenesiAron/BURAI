@@ -1,9 +1,9 @@
-# Vibe-Coding Playbook
+# BURAi Playbook
 
 > Universal principles for AI-assisted development. Works with Claude Code, OpenCode, KiloCode, Codex, Gemini CLI.
 > Based on analysis of 556 messages across 78 sessions.
 
-## The 5 Laws of Vibe-Coding
+## The 5 Laws of BURAi
 
 ### Law 1: One Session = One Atomic Outcome
 Never pack multiple phases into one session. Each session must produce ONE testable, deployable result.
@@ -31,7 +31,7 @@ Why: Datetime serialization took 3 rounds, Redis had multiple wrong guesses. One
 ### Law 4: Tests Are the Loop Condition
 The AI must run tests after every change. If tests don't exist, write them FIRST.
 
-**Prerequisite:** The feedback loop must be established before real work begins — verify that test commands actually run from the CLI during onboarding (see Session 3 in the [onboarding workflow](.vibe/human-guides/workflows/new-project-onboarding.md)). Without a working test command, this law can't be enforced.
+**Prerequisite:** The feedback loop must be established before real work begins — verify that test commands actually run from the CLI during onboarding (see Session 3 in the [onboarding workflow](.burai/human-guides/workflows/onboarding.md)). Without a working test command, this law can't be enforced.
 
 **Template:** "Write a failing test for [expected behavior]. Then implement the minimal fix. Run tests. If red, analyze why — don't guess."
 

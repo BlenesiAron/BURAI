@@ -76,7 +76,7 @@ Create the task folder at `docs/tasks/[yyyymmdd-short-description]/` and write C
 This file preserves the Q&A knowledge. If the session dies, a new session can rebuild context from this file.
 
 ### Step 3: Planning
-Read and follow `.vibe/agents/planner.md` — invoke the planner agent **in the main session** (not as a subagent).
+Read and follow `.burai/agents/planner.md` — invoke the planner agent **in the main session** (not as a subagent).
 
 Invoke the planner with structured keywords:
 ```
@@ -86,7 +86,7 @@ CONTEXT: [1-2 sentence summary of the feature from CONTEXT.md]
 CONSTRAINT: Do NOT implement. Create PLAN.md in docs/tasks/[task-folder]/. 
   Each phase MUST include Scope (file list), Depends on, and Verify fields.
 DONE WHEN: PLAN.md created with all phases, dependencies, and file scopes.
-USE: .vibe/agents/planner.md
+USE: .burai/agents/planner.md
 ```
 
 Wait for the planner to finish, then ask the user:
@@ -114,14 +114,14 @@ After plan approval, compute execution waves from the PLAN.md:
 For each wave, in order:
 
 **If the wave has a single phase:**
-Read and follow `.vibe/agents/implementer.md` — invoke the implementer agent with structured keywords:
+Read and follow `.burai/agents/implementer.md` — invoke the implementer agent with structured keywords:
 ```
 MODE: implement
 SCOPE: [file list from the phase's Scope field]
 CONTEXT: Implementing Phase [N] of [plan file path]. Read CONTEXT.md for business/technical context.
 CONSTRAINT: Only change files listed in scope. Write tests first.
 DONE WHEN: All tests pass, including existing ones.
-USE: .vibe/agents/implementer.md
+USE: .burai/agents/implementer.md
 ```
 
 **If the wave has multiple phases:**
@@ -146,7 +146,7 @@ When a phase fails (tests don't pass):
     Completed: Phase X, Y, Z
     Blocked: Phase A, B (depend on Phase N)
     What would you like to do? Options:
-    - Debug the failure (I'll read and follow .vibe/agents/debugger.md)
+    - Debug the failure (I'll read and follow .burai/agents/debugger.md)
     - Skip this phase and continue with non-dependent phases
     - Stop and review"
    ```
@@ -156,14 +156,14 @@ When a phase fails (tests don't pass):
 ### Step 7: Review
 After ALL phases are complete:
 
-1. Read and follow `.vibe/agents/reviewer.md` — invoke the reviewer agent in the main session:
+1. Read and follow `.burai/agents/reviewer.md` — invoke the reviewer agent in the main session:
    ```
    MODE: review
    SCOPE: All files changed since feature branch creation (use git diff)
    CONTEXT: Reviewing the complete [feature name] implementation.
    CONSTRAINT: Do NOT fix anything. Only report issues. Write findings to REVIEW.md in the task folder.
    DONE WHEN: REVIEW.md created with findings by severity.
-   USE: .vibe/agents/reviewer.md
+   USE: .burai/agents/reviewer.md
    ```
    - The reviewer reads ALL changed files with fresh context
    - Output: REVIEW.md in the task folder

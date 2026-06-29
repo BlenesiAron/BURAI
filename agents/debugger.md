@@ -11,7 +11,7 @@
 5. After fixing, run tests to verify — if tests fail, reassess the root cause
 
 ## Skills
-Read `.vibe/skills/debug/SKILL.md` if it exists for project-specific context, traps, and patterns.
+Read `.burai/skills/debug/SKILL.md` if it exists for project-specific context, traps, and patterns.
 
 ## Process
 

@@ -10,7 +10,7 @@
 4. Use parallel exploration when analyzing multiple services/directories
 
 ## Skills
-Read `.vibe/skills/plan/SKILL.md` if it exists for project-specific context, traps, and patterns.
+Read `.burai/skills/plan/SKILL.md` if it exists for project-specific context, traps, and patterns.
 
 ## Process
 

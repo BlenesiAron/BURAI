@@ -10,7 +10,7 @@
 4. When uncertain, say "I'm not sure" rather than guessing
 
 ## Skills
-Read `.vibe/skills/explore/SKILL.md` if it exists for project-specific context, traps, and patterns.
+Read `.burai/skills/explore/SKILL.md` if it exists for project-specific context, traps, and patterns.
 
 ## Process
 
@@ -39,6 +39,7 @@ When exploring an entire project for the first time, produce structured document
 3. **DATA_MODEL.md** — key entities, relationships, database/schema overview, ORM/data access patterns, migrations
 4. **API_SURFACE.md** — REST/GraphQL/gRPC endpoints, CLI commands, request/response patterns, auth approach, external API integrations
 5. **DEPENDENCIES.md** — tech stack with versions, external dependencies and their purpose, key config files, environment variables, dev commands, test commands
+6. **CONFIG.md** — config-driven architecture: database config structure, dynamic schemas (jobs, containers, permanent containers), schema field reference, how config flows to frontend, schema vs instance correlation
 
 Each file should cite sources (file:line) for every claim. Use the same evidence-based approach as all other exploration tasks.
 

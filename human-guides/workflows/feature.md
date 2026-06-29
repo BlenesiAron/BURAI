@@ -12,7 +12,7 @@
 
 ### Start the Session
 ```
-Read @.vibe/agents/orchestrator.md and follow it.
+Read @.burai/agents/orchestrator.md and follow it.
 I want to build [feature description].
 ```
 
@@ -45,7 +45,7 @@ docs/tasks/[yyyymmdd-short-description]/
 ### Session Recovery
 If the session dies, start a new session:
 ```
-Read @.vibe/agents/orchestrator.md and follow it.
+Read @.burai/agents/orchestrator.md and follow it.
 Continue the feature from docs/tasks/[yyyymmdd-short-description]/
 Read CONTEXT.md and PLAN.md to rebuild context.
 ```
@@ -72,7 +72,7 @@ CONSTRAINT: Do NOT implement. Only create a plan document.
 DONE WHEN: Task folder created at docs/tasks/[yyyymmdd-short-description]/ with
   PLAN.md containing a phased breakdown.
 
-Use @.vibe/agents/planner.md
+Use @.burai/agents/planner.md
 ```
 
 The task folder is where all artifacts for this feature live — plan, notes,
@@ -106,7 +106,7 @@ DONE WHEN: Plan reviewed and updated with findings. Specifically check:
   Ask me clarifying questions for anything ambiguous.
   Update the plan with your findings.
 
-Use @.vibe/agents/planner.md
+Use @.burai/agents/planner.md
 ```
 
 This catches design issues before any code is written — when changes are free.
@@ -119,7 +119,7 @@ CONTEXT: Implementing Phase [N] of docs/tasks/[yyyymmdd-short-description]/PLAN.
 CONSTRAINT: Only change files listed in this phase. Write tests first.
 DONE WHEN: All tests pass, including existing ones.
 
-Use @.vibe/agents/implementer.md
+Use @.burai/agents/implementer.md
 ```
 
 ### Session N+1: Integration Review
@@ -130,7 +130,7 @@ CONTEXT: Reviewing the complete [feature name] implementation
 CONSTRAINT: Do NOT fix anything. Only report issues.
 DONE WHEN: Review document with findings.
 
-Use @.vibe/agents/reviewer.md
+Use @.burai/agents/reviewer.md
 ```
 
 ### Session N+2: Fix Review Findings

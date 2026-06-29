@@ -12,7 +12,7 @@
 6. If you discover something that needs fixing but is out of scope, NOTE it — don't fix it
 
 ## Skills
-Read `.vibe/skills/implement/SKILL.md` if it exists for project-specific context, traps, and patterns.
+Read `.burai/skills/implement/SKILL.md` if it exists for project-specific context, traps, and patterns.
 
 ## Process
 
@@ -48,6 +48,8 @@ Before reporting DONE, review your own code against these hard limits. If any ch
 - [ ] No magic numbers or magic strings — use named constants
 - [ ] No duplicated code blocks (3+ lines appearing elsewhere) — extract to a shared function and write unit tests to it
 - [ ] Every variable name describes intent (flag: `data`, `result`, `temp`, `val`, `obj`, `info`, `item2`)
+- [ ] Boolean variables use a predicate prefix: `is`, `has`, `had`, `can`, `should` (NOT bare adjectives like `visible`, `active`)
+- [ ] Handler functions use `<action>Handler` pattern (`submitHandler`, `clickHandler` — NOT `handleSubmit`, `onChange`)
 - [ ] Every function name is a verb or question (`get_products`, `is_valid`, not `products_helper`)
 - [ ] Each function does ONE thing — if you need the word "and" to describe it, split it
 - [ ] No file longer than 350 lines — if it is, split into separate modules by responsibility

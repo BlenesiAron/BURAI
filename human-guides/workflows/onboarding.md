@@ -1,25 +1,25 @@
-# Workflow: New Project Onboarding
+# Workflow: Onboarding
 
-> How to set up your vibe-coding system when you join a new project.
-> Goal: Go from zero to productive vibe-coding in 1-2 hours.
+> How to set up your BURAi system when you join a new project.
+> Goal: Go from zero to productive BURAi coding in 1-2 hours.
 
 ## What You Bring (no changes needed)
 
-Your `.vibe/agents/*.md` files are universal — they work on any project, any language, any stack.
-Your `.vibe/workflows/*.md` and `.vibe/checklists/*.md` are also universal.
+Your `.burai/agents/*.md` files are universal — they work on any project, any language, any stack.
+Your `.burai/workflows/*.md` and `.burai/checklists/*.md` are also universal.
 
 ## What You Rebuild (project-specific)
 
 - `CLAUDE.md` / `GEMINI.md` — project context for AI tools
 - `docs/context/` — structured architecture and codebase documentation
-- `.vibe/skills/` — project-specific examples, traps, patterns
+- `.burai/skills/` — project-specific examples, traps, patterns
 - `docs/tasks/` — task folders for plans, notes, and work artifacts
 
 ---
 
-## Session 1: Set Up Vibe-Engine
+## Session 1: Set Up BURAi Engine
 ```
-Copy the .vibe/ folder from the vibe-engine repository into the root
+Copy the .burai/ folder from the BURAi engine repository into the root
 of your project repository.
 ```
 
@@ -74,7 +74,16 @@ DONE WHEN: The following files are created:
      - How to run the app locally (dev commands)
      - How to run tests (test commands, test framework)
 
-  6. CLAUDE.md — concise project context file (auto-read by AI tools),
+  6. docs/context/CONFIG.md — config-driven architecture documentation:
+     - Where config is stored in the database (MongoDB structure)
+     - Config document structure (site-specific vs generic parts)
+     - Relationship between sites and configs
+     - Dynamic schemas (jobs, containers, permanent containers) — props and behavior
+     - How the frontend receives and uses the config
+     - Which parts of the UI are influenced by the config
+     - Schema vs instance correlation (schema as template, instance as data)
+
+  7. CLAUDE.md — concise project context file (auto-read by AI tools),
      using this template:
 
      ```markdown
@@ -120,6 +129,7 @@ DONE WHEN: The following files are created:
      - docs/context/DATA_MODEL.md
      - docs/context/API_SURFACE.md
      - docs/context/DEPENDENCIES.md
+     - docs/context/CONFIG.md
 
      ## Common Gotchas
      - [gotcha discovered during explore]
@@ -129,7 +139,7 @@ DONE WHEN: The following files are created:
      - [project-specific rules]
      ```
 
-Use @.vibe/agents/explorer.md
+Use @.burai/agents/explorer.md
 ```
 
 After this session, copy relevant sections to `GEMINI.md` if you use Gemini CLI.
@@ -159,7 +169,7 @@ DONE WHEN: The following are confirmed and documented in CLAUDE.md:
   If any test suite cannot run without manual intervention, document
   what's needed so we can fix it.
 
-Use @.vibe/agents/explorer.md
+Use @.burai/agents/explorer.md
 ```
 
 ### If tests don't run cleanly
@@ -189,10 +199,10 @@ Document the chosen approach and commands in CLAUDE.md.
 
 ```
 MODE: implement
-SCOPE: .vibe/skills/
+SCOPE: .burai/skills/
 CONTEXT: Adapt all skills to this new project. Use CLAUDE.md and
   docs/context/ files as source material.
-CONSTRAINT: Do NOT modify .vibe/agents/ files — those are universal.
+CONSTRAINT: Do NOT modify .burai/agents/ files — those are universal.
   Only update the skill SKILL.md files and add example files.
 DONE WHEN: Each skill contains:
   1. Project-specific context (tech stack, architecture rules)
@@ -216,11 +226,11 @@ full workflow to validate your setup:
 ```
 MODE: debug (or implement)
 SCOPE: [small, well-defined area]
-CONTEXT: First task on this project — validating my vibe-coding setup.
+CONTEXT: First task on this project — validating my BURAi coding setup.
 DONE WHEN: Task completed, tests pass, and the setup felt effective.
 ```
 
-After this session, do a post-session review (.vibe/checklists/post-session.md):
+After this session, do a post-session review (.burai/checklists/post-session.md):
 - Did the CLAUDE.md provide enough context?
 - Did the docs/context/ files give the agent enough architectural understanding?
 - Did the skills catch project-specific traps?
@@ -230,8 +240,8 @@ After this session, do a post-session review (.vibe/checklists/post-session.md):
 
 ## Checklist Summary
 
-- [ ] Session 1: Copy .vibe/ into your project repo
-- [ ] Session 2: Explore + docs/context/ + CLAUDE.md — structured documentation created
+- [ ] Session 1: Copy .burai/ into your project repo
+- [ ] Session 2: Explore + docs/context/ (6 files) + CLAUDE.md — structured documentation created
 - [ ] Session 2 (optional): GEMINI.md — copied if using Gemini CLI
 - [ ] Session 3: Feedback loop — test commands verified and documented in CLAUDE.md
 - [ ] Session 4: Skills — project-specific examples and traps added
@@ -242,12 +252,12 @@ After this session, do a post-session review (.vibe/checklists/post-session.md):
 
 | Session | Duration | Output |
 |---------|----------|--------|
-| Set up vibe-engine | 5 min | .vibe/ folder in your project repo |
-| Explore + docs/context/ + CLAUDE.md | 20-30 min | 5 structured context docs + project context file |
+| Set up BURAi engine | 5 min | .burai/ folder in your project repo |
+| Explore + docs/context/ + CLAUDE.md | 20-30 min | 6 structured context docs + project context file |
 | Feedback loop | 10-15 min | Verified test commands documented in CLAUDE.md |
 | Skills | 15-20 min | Adapted skill files |
 | Validation | 15-20 min | First completed task |
-| **Total** | **~1 - 1.5 hours** | **Ready to vibe-code** |
+| **Total** | **~1 - 1.5 hours** | **Ready to BURAi-code** |
 
 ## Tips for Large Legacy Codebases
 
@@ -255,5 +265,5 @@ After this session, do a post-session review (.vibe/checklists/post-session.md):
 - If the repo is huge (>1000 files), scope the explore session to one module/service at a time. Create docs/context/ files for each module incrementally rather than trying to document everything at once.
 - Ask the team for their "if you could only read 5 files, which ones?" — add those to CLAUDE.md Key Files.
 - Legacy projects often have undocumented conventions. As you discover them, add to docs/context/PATTERNS.md immediately.
-- If there are no tests, your first real task should be adding test infrastructure — vibe-coding without tests is flying blind.
+- If there are no tests, your first real task should be adding test infrastructure — BURAi coding without tests is flying blind.
 - Start with ARCHITECTURE.md and DEPENDENCIES.md — these provide the most immediate value. Fill in DATA_MODEL.md, API_SURFACE.md, and PATTERNS.md as you work in specific areas.

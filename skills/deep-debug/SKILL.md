@@ -5,7 +5,7 @@ Debug Mode. The invoking agent uses this skill to gather real runtime data
 before proposing a fix, instead of reasoning from static code alone.
 
 This skill is project-agnostic. It reads project-specific context from
-`.vibe/skills/debug/SKILL.md` at the start of every session.
+`.burai/skills/debug/SKILL.md` at the start of every session.
 
 ---
 
@@ -69,7 +69,7 @@ These rules are non-negotiable. Violating any of them corrupts the loop.
 
 ### Phase 0 — Load Context
 
-Before anything else, read `.vibe/skills/debug/SKILL.md` for project-specific context:
+Before anything else, read `.burai/skills/debug/SKILL.md` for project-specific context:
 stack, log conventions, known failure modes, entry points, common gotchas.
 Use this context to inform hypothesis generation and instrumentation
 placement. If the file does not exist, proceed without project context but

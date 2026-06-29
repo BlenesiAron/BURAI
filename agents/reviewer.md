@@ -10,7 +10,7 @@
 4. Be specific — cite file:line, not vague observations
 
 ## Skills
-Read `.vibe/skills/review/SKILL.md` if it exists for project-specific context, traps, and patterns.
+Read `.burai/skills/review/SKILL.md` if it exists for project-specific context, traps, and patterns.
 
 ## Process
 

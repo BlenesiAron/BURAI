@@ -43,14 +43,14 @@ If you're estimating > 30 minutes, you MUST split into smaller sessions.
 
 ### Orchestrated Feature Session
 ```
-Read @.vibe/agents/orchestrator.md and follow it.
+Read @.burai/agents/orchestrator.md and follow it.
 I want to build [feature description].
 ```
 Note: For orchestrated sessions, you do NOT need to answer questions 1, 3, 4, 5 above — the orchestrator handles scoping, planning, and done conditions interactively. Just pick the mode and go.
 
 ### Planning Session
 ```
-I need a plan for [X]. Read @.vibe/agents/planner.md and follow it.
+I need a plan for [X]. Read @.burai/agents/planner.md and follow it.
 SCOPE: [directories to analyze]
 Create a task folder at docs/tasks/[yyyymmdd-name]/ and write the plan to PLAN.md.
 Do NOT implement anything.
@@ -58,7 +58,7 @@ Do NOT implement anything.
 
 ### Implementation Session
 ```
-Implement Phase [N] from docs/tasks/[yyyymmdd-name]/PLAN.md. Read @.vibe/agents/implementer.md and follow it.
+Implement Phase [N] from docs/tasks/[yyyymmdd-name]/PLAN.md. Read @.burai/agents/implementer.md and follow it.
 Read docs/context/ files if they exist for architecture and pattern context.
 SCOPE: [files from the plan]
 Write tests first, then implement. Run tests after.
@@ -66,7 +66,7 @@ Write tests first, then implement. Run tests after.
 
 ### Debug Session
 ```
-Debug this error. Read @.vibe/agents/debugger.md and follow it.
+Debug this error. Read @.burai/agents/debugger.md and follow it.
 Read docs/context/ files if they exist for architecture and dependency context.
 SCOPE: [directory]
 ERROR: [paste traceback]

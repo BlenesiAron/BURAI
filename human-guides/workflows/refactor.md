@@ -17,7 +17,7 @@ Steps:
 4. Identify the safe order of changes (leaf consumers first)
 5. Propose phases where each phase maintains backward compatibility
 
-Use @.vibe/agents/planner.md
+Use @.burai/agents/planner.md
 ```
 
 ## Session 2-N: Implement Each Phase
@@ -28,7 +28,7 @@ CONTEXT: Implementing Phase [N] of refactoring plan
 CONSTRAINT: Maintain backward compatibility within this phase. Do NOT remove old interfaces until ALL consumers are migrated. Run tests after each change.
 DONE WHEN: Tests pass, old and new code coexist.
 
-Use @.vibe/agents/implementer.md
+Use @.burai/agents/implementer.md
 ```
 
 ## Final Session: Remove Old Code
